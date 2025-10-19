@@ -11,6 +11,17 @@ async function createUser(username, firstname, lastname, password) {
   );
 }
 
+async function getAllMessages() {
+  const { rows } = await pool.query(
+    `SELECT title, message, created_at, firstname, lastname 
+     FROM messages 
+     JOIN users ON users.id = messages.user_id 
+     ORDER BY created_at DESC`
+  );
+  return rows;
+}
+
 module.exports = {
   createUser,
+  getAllMessages,
 };

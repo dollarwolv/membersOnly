@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Messages</title>
+  </head>
+  <body>
+    <h1>All Messages</h1>
+
+    <% if (messages && messages.length > 0) { %>
+    <ul>
+      <% messages.forEach(msg => { %>
+      <li>
+        <h2><%= msg.title %></h2>
+        <p><%= msg.message %></p>
+        <p>
+          Posted by <%= msg.firstname %> <%= msg.lastname %> on <%= new
+          Date(msg.created_at).toLocaleString() %>
+        </p>
+      </li>
+      <% }) %>
+    </ul>
+    <% } else { %>
+    <p>No messages yet.</p>
+    <% } %>
+  </body>
+</html>

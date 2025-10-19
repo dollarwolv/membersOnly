@@ -2,10 +2,13 @@ const path = require("node:path");
 const express = require("express");
 const session = require("express-session");
 const passport = require("./config/passport");
+
+// routers
 const indexRouter = require("./routes/index");
 const signupRouter = require("./routes/signup");
 const loginRouter = require("./routes/login");
 const logoutRouter = require("./routes/logout");
+const messagesRouter = require("./routes/messages");
 
 const app = express();
 app.set("views", path.join(__dirname, "views"));
@@ -24,6 +27,7 @@ app.use("/", indexRouter);
 app.use("/signup", signupRouter);
 app.use("/login", loginRouter);
 app.use("/logout", logoutRouter);
+app.use("/messages", messagesRouter);
 
 app.listen(3000, (error) => {
   if (error) {
