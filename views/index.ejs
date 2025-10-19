@@ -6,6 +6,10 @@
     <title>Welcome to Epstein's Island!</title>
   </head>
   <body>
+    <% if (locals.user) {%>
+    <h1>WELCOME BACK <%= user.username %></h1>
+    <a href="/logout">LOG OUT</a>
+    <% } else { %>
     <h1>Welcome to Epstein's Island!</h1>
 
     <p>
@@ -15,5 +19,6 @@
 
     <a href="/login">Log in!</a>
     <a href="/messages">View messages</a>
+    <%}%>
   </body>
 </html>

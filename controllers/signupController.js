@@ -28,6 +28,12 @@ const validateUser = [
     .withMessage("Password can not be empty.")
     .isLength({ min: 8, max: 38 })
     .withMessage("Password should contain between 8 and 38 characters."),
+  body("passwordConfirmation")
+    .trim()
+    .custom((value, { req }) => {
+      return value === req.body.password;
+    })
+    .withMessage("Passwords don't match. Please try again."),
 ];
 
 const signUp = [
