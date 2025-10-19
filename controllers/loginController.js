@@ -1,7 +1,9 @@
 const passport = require("../config/passport");
 
 function showForm(req, res) {
-  res.render("login");
+  const messages = req.session.messages;
+  req.session.messages = [];
+  res.render("login", { messages });
 }
 
 module.exports = {

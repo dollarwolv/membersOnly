@@ -8,7 +8,8 @@ loginRouter.post(
   "/",
   passport.authenticate("local", {
     successRedirect: "/",
-    failureRedirect: "/",
+    failureRedirect: "/login",
+    failureMessage: true,
   })
 );
 

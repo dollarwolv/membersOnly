@@ -5,4 +5,7 @@
   <label for="password">Password</label>
   <input id="password" name="password" type="password" />
   <button type="submit">Log In</button>
+  <% if (messages){%>
+  <p><%= messages %></p>
+  <%}%>
 </form>
