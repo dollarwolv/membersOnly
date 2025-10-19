@@ -4,21 +4,128 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Welcome to Epstein's Island!</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --text: #0f172a;
+        --muted: #334155;
+        --card: #ffffff;
+        --border: #e5e7eb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 16px;
+      }
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 0;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 1.25rem;
+        letter-spacing: 0.2px;
+      }
+      .nav a {
+        margin-left: 12px;
+        text-decoration: none;
+        color: var(--muted);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      }
+      h1 {
+        margin: 0 0 8px 0;
+        font-size: 1.75rem;
+      }
+      p {
+        margin: 0 0 16px 0;
+        line-height: 1.6;
+      }
+      .helper {
+        color: var(--muted);
+      }
+      .actions {
+        margin-top: 16px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 14px;
+        border-radius: 8px;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        color: var(--text);
+        background: #fff;
+      }
+      .btn-primary {
+        background: #111827;
+        color: #fff;
+        border: none;
+      }
+      .btn-ghost {
+        background: transparent;
+      }
+    </style>
   </head>
   <body>
-    <% if (user) {%>
-    <h1>WELCOME BACK <%= user.username %></h1>
-    <a href="/logout">LOG OUT</a>
-    <% } else { %>
-    <h1>Welcome to Epstein's Island!</h1>
+    <div class="container">
+      <header class="nav">
+        <div class="brand">Members Board</div>
+        <nav>
+          <a href="/messages">Messages</a>
+          <% if (user) { %>
+          <a href="/logout">Log out</a>
+          <% } else { %>
+          <a href="/login">Log in</a>
+          <a href="/signup"><strong>Sign up</strong></a>
+          <% } %>
+        </nav>
+      </header>
 
-    <p>
-      This is our private message board where you can log in and talk to other
-      people on the list (but only if you have access to our secret password!)
-    </p>
-    <a href="/login">Log in!</a>
-    <%}%>
-
-    <a href="/messages">View messages</a>
+      <main class="card">
+        <% if (user) { %>
+        <h1>WELCOME BACK <%= user.username %></h1>
+        <p class="helper">
+          Good to see you again. Head to the message board below.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/messages">View messages</a>
+          <a class="btn" href="/membership">Become a member</a>
+          <a class="btn" href="/logout">Log out</a>
+        </div>
+        <% } else { %>
+        <h1>Welcome to Epstein's Island!</h1>
+        <p>
+          This is our private message board where you can log in and talk to
+          other people on the list (but only if you have access to our secret
+          password!)
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="/login">Log in</a>
+          <a class="btn" href="/signup">Sign up</a>
+          <a class="btn btn-ghost" href="/messages">View messages</a>
+        </div>
+        <% } %>
+      </main>
+    </div>
   </body>
 </html>

@@ -1,5 +1,6 @@
 const { body, validationResult, matchedData } = require("express-validator");
 const db = require("../db/queries");
+const passport = require("../config/passport");
 
 function showForm(req, res) {
   res.render("signup");
@@ -46,7 +47,21 @@ const signUp = [
     const { username, firstname, lastname, password } = matchedData(req);
     try {
       await db.createUser(username, firstname, lastname, password);
-      res.redirect("/");
+      passport.authenticate("local", (err, user, info) => {
+        if (err) return next(err);
+        if (!user) {
+          return res.status(401).render("signup", {
+            errors: [
+              { msg: info && info.message } ||
+                "Login failed. Please try again.",
+            ],
+          });
+        }
+        req.logIn(user, (err) => {
+          if (err) return next(err);
+          return res.redirect("/");
+        });
+      })(req, res, next);
     } catch (err) {
       return next(err);
     }

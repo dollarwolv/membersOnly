@@ -14,6 +14,7 @@ async function makeMember(req, res) {
   if (secretCorrect) {
     await db.userCorrect(res.locals.currentUser.id);
     res.locals.currentUser.is_member = true;
+    res.redirect("/");
   } else {
     res.render("membership", {
       user: res.locals.currentUser,

@@ -11,6 +11,7 @@ passport.use(
         [username]
       );
       const user = rows[0];
+      console.log(user);
 
       if (!user) {
         return done(null, false, { message: "Incorrect username" });

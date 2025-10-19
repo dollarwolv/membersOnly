@@ -4,25 +4,152 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Messages</title>
+    <style>
+      :root {
+        --bg: #f8fafc;
+        --text: #0f172a;
+        --muted: #475569;
+        --card: #ffffff;
+        --border: #e5e7eb;
+        --accent: #111827;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      .container {
+        max-width: 960px;
+        margin: 40px auto;
+        padding: 0 16px;
+      }
+      header.nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+      .nav a {
+        margin-left: 12px;
+        text-decoration: none;
+        color: var(--muted);
+      }
+      h1 {
+        margin: 0 0 16px 0;
+        font-size: 1.75rem;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      }
+      .list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .item {
+        padding: 18px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .item:last-child {
+        border-bottom: 0;
+      }
+      .title {
+        margin: 0 0 6px 0;
+        font-size: 1.2rem;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 0.92rem;
+        margin: 0 0 8px 0;
+      }
+      .message {
+        margin: 0;
+        line-height: 1.6;
+      }
+      .empty {
+        padding: 24px;
+        text-align: center;
+        color: var(--muted);
+      }
+      .actions {
+        margin-top: 16px;
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-block;
+        padding: 10px 14px;
+        border-radius: 8px;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        color: var(--text);
+        background: #fff;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+      }
+    </style>
   </head>
   <body>
-    <h1>All Messages</h1>
+    <div class="container">
+      <header class="nav">
+        <div class="brand">Members Board</div>
+        <nav class="nav">
+          <a href="/">Home</a>
+          <% if (!userIsMember) { %>
+          <a href="/membership">Membership</a>
+          <% } %> <% if (!userLoggedIn) { %>
+          <a href="/login">Log in</a>
+          <a href="/signup"><strong>Sign up</strong></a>
+          <% } %>
+        </nav>
+      </header>
 
-    <% if (messages && messages.length > 0) { %>
-    <ul>
-      <% messages.forEach(msg => { %>
-      <li>
-        <h2><%= msg.title %></h2>
-        <p><%= msg.message %></p>
-        <p>
-          Posted by <%= msg.firstname %> <%= msg.lastname %> on <%= new
-          Date(msg.created_at).toLocaleString() %>
-        </p>
-      </li>
-      <% }) %>
-    </ul>
-    <% } else { %>
-    <p>No messages yet.</p>
-    <% } %>
+      <h1>All Messages</h1>
+
+      <div class="card">
+        <% if (messages && messages.length > 0) { %>
+        <ul class="list">
+          <% messages.forEach(msg => { %>
+          <li class="item">
+            <h2 class="title"><%= msg.title %></h2>
+            <p class="meta">
+              <% const displayName = (userIsMember && msg.firstname) ?
+              (msg.firstname + (msg.lastname ? ' ' + msg.lastname : '')) :
+              'anonymous'; %> Posted by <%= displayName %> on <%= new
+              Date(msg.created_at).toLocaleString() %>
+            </p>
+            <p class="message"><%= msg.message %></p>
+          </li>
+          <% }) %>
+        </ul>
+        <% } else { %>
+        <div class="empty">No messages yet.</div>
+        <% } %>
+      </div>
+
+      <div class="actions">
+        <a class="btn" href="/">Back to home</a>
+        <% if (!userLoggedIn) { %>
+        <a class="btn" href="/login">Log in</a>
+        <a class="btn btn-primary" href="/signup">Sign up</a>
+        <% } %>
+      </div>
+    </div>
   </body>
 </html>
