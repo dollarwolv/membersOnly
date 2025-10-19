@@ -47,7 +47,6 @@ const signUp = [
     try {
       await db.createUser(username, firstname, lastname, password);
       res.redirect("/");
-      console.log("user successfully created");
     } catch (err) {
       return next(err);
     }
