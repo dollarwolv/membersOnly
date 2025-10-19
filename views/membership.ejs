@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Membership</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        padding: 1.5rem;
+      }
+      .card {
+        max-width: 720px;
+        margin: 0 auto;
+        border: 1px solid #e5e7eb;
+        padding: 1rem;
+        border-radius: 6px;
+      }
+      form {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+        margin-top: 0.5rem;
+      }
+      label {
+        min-width: 140px;
+      }
+      input[type="password"] {
+        flex: 1;
+        padding: 0.5rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+      }
+      button {
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        border: none;
+        background: #111827;
+        color: #fff;
+      }
+      .notice {
+        color: #065f46;
+        font-weight: 600;
+      }
+      .error {
+        color: #b91c1c;
+      }
+      ul.errors {
+        margin-top: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Membership</h1>
+
+      <% if (user && !user.is_member) { %>
+      <p>Enter the secret access password to become a member.</p>
+
+      <form action="/membership" method="POST">
+        <label for="secret">Secret password</label>
+        <input
+          id="secret"
+          name="secret"
+          type="password"
+          placeholder="Enter secret"
+          required
+        />
+        <button type="submit">Submit</button>
+      </form>
+
+      <% } else if (user && user.is_member) { %>
+      <p class="notice">You are a member.</p>
+
+      <% } else if (!user) { %>
+      <p class="notice">Please log in to become a member.</p>
+      <% } %> <% if (wrongPassword) { %>
+      <p class="notice">Password is wrong! Try again.</p>
+      <% } %>
+    </div>
+  </body>
+</html>

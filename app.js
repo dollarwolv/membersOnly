@@ -9,6 +9,7 @@ const signupRouter = require("./routes/signup");
 const loginRouter = require("./routes/login");
 const logoutRouter = require("./routes/logout");
 const messagesRouter = require("./routes/messages");
+const membershipRouter = require("./routes/membership");
 
 const app = express();
 app.set("views", path.join(__dirname, "views"));
@@ -28,6 +29,7 @@ app.use("/signup", signupRouter);
 app.use("/login", loginRouter);
 app.use("/logout", logoutRouter);
 app.use("/messages", messagesRouter);
+app.use("/membership", membershipRouter);
 
 app.listen(3000, (error) => {
   if (error) {

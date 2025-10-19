@@ -21,7 +21,12 @@ async function getAllMessages() {
   return rows;
 }
 
+async function userCorrect(id) {
+  await pool.query("UPDATE users SET is_member = true WHERE id = $1", [id]);
+}
+
 module.exports = {
   createUser,
   getAllMessages,
+  userCorrect,
 };
