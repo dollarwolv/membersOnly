@@ -32,5 +32,12 @@
       <input id="password" name="password" type="password" /> <br />
       <button type="submit">Sign Up</button>
     </form>
+    <% if (locals.errors) {%>
+    <ul>
+      <% errors.forEach(function(error) { %>
+      <li><%= error.msg %></li>
+      <% }); %>
+    </ul>
+    <% } %>
   </body>
 </html>

@@ -6,17 +6,20 @@ function showForm(req, res) {
 }
 
 const validateUser = [
-  body("username").trim().isEmail().withMessage(`Should be an email address.`),
+  body("username")
+    .trim()
+    .isEmail()
+    .withMessage(`Email address should be an email address.`),
   body("firstname")
     .trim()
     .notEmpty()
-    .withMessage("Can not be empty.")
+    .withMessage("Fist name can not be empty.")
     .isAlpha()
     .withMessage("First name should only contain characters."),
   body("lastname")
     .trim()
     .notEmpty()
-    .withMessage("Name can not be empty.")
+    .withMessage("Last name can not be empty.")
     .isAlpha()
     .withMessage("Last name should only contain characters."),
   body("password")
