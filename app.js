@@ -33,9 +33,11 @@ app.use("/messages", messagesRouter);
 app.use("/membership", membershipRouter);
 app.use("/admin", adminRouter);
 
-app.listen(3000, (error) => {
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, (error) => {
   if (error) {
     throw error;
   }
-  console.log("app listening on port 3000!");
+  console.log(`app listening on port ${PORT} !`);
 });
