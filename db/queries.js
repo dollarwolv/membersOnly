@@ -34,9 +34,14 @@ async function addMessage(messageTitle, messageBody, userId) {
   );
 }
 
+async function makeAdmin(id) {
+  await pool.query(`UPDATE users SET is_admin = true WHERE id = $1`, [id]);
+}
+
 module.exports = {
   createUser,
   getAllMessages,
   userCorrect,
   addMessage,
+  makeAdmin,
 };
