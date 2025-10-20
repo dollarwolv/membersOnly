@@ -145,9 +145,8 @@
 
       <div class="actions">
         <a class="btn" href="/">Back to home</a>
-        <% if (!userLoggedIn) { %>
-        <a class="btn" href="/login">Log in</a>
-        <a class="btn btn-primary" href="/signup">Sign up</a>
+        <% if (userLoggedIn) { %>
+        <a class="btn btn-primary" href="/messages/add-message">Add message</a>
         <% } %>
       </div>
     </div>

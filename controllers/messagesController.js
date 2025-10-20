@@ -12,4 +12,20 @@ async function showAllMessages(req, res) {
   });
 }
 
-module.exports = { showAllMessages };
+function showAddMessage(req, res) {
+  res.render("addMessage");
+}
+
+async function addMessage(req, res) {
+  const userLoggedIn = Boolean(res.locals.currentUser);
+  if (userLoggedIn) {
+    const { title, message } = req.body;
+    const userId = res.locals.currentUser.id;
+    await db.addMessage(title, message, userId);
+    res.redirect("/messages");
+  } else {
+    res.redirect("/messages/add-message");
+  }
+}
+
+module.exports = { showAllMessages, showAddMessage, addMessage };

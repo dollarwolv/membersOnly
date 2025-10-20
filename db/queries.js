@@ -25,8 +25,18 @@ async function userCorrect(id) {
   await pool.query("UPDATE users SET is_member = true WHERE id = $1", [id]);
 }
 
+async function addMessage(messageTitle, messageBody, userId) {
+  await pool.query(
+    `INSERT INTO messages
+     (title, message, user_id)
+     VALUES ($1, $2, $3)`,
+    [messageTitle, messageBody, userId]
+  );
+}
+
 module.exports = {
   createUser,
   getAllMessages,
   userCorrect,
+  addMessage,
 };

@@ -109,7 +109,9 @@
         </p>
         <div class="actions">
           <a class="btn btn-primary" href="/messages">View messages</a>
+          <% if (!user.is_member) { %>
           <a class="btn" href="/membership">Become a member</a>
+          <% } %>
           <a class="btn" href="/logout">Log out</a>
         </div>
         <% } else { %>
