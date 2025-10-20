@@ -1,7 +1,6 @@
 const db = require("../db/queries");
 
 function showForm(req, res) {
-  //   console.log(res.locals.currentUser);
   res.render("membership", {
     user: res.locals.currentUser,
     wrongPassword: false,

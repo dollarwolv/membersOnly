@@ -13,7 +13,7 @@ async function createUser(username, firstname, lastname, password) {
 
 async function getAllMessages() {
   const { rows } = await pool.query(
-    `SELECT title, message, created_at, firstname, lastname 
+    `SELECT messages.id, title, message, created_at, firstname, lastname
      FROM messages 
      JOIN users ON users.id = messages.user_id 
      ORDER BY created_at DESC`
@@ -38,10 +38,15 @@ async function makeAdmin(id) {
   await pool.query(`UPDATE users SET is_admin = true WHERE id = $1`, [id]);
 }
 
+async function deleteMessage(id) {
+  await pool.query("DELETE FROM messages WHERE id = $1", [id]);
+}
+
 module.exports = {
   createUser,
   getAllMessages,
   userCorrect,
   addMessage,
   makeAdmin,
+  deleteMessage,
 };

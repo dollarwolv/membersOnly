@@ -103,6 +103,18 @@
         color: #fff;
         border: none;
       }
+      .delete-form {
+        text-align: right;
+        margin-top: 8px;
+      }
+      .btn-danger {
+        background: #ef4444;
+        color: #fff;
+        border: none;
+      }
+      .btn-danger:hover {
+        filter: brightness(0.95);
+      }
     </style>
   </head>
   <body>
@@ -135,6 +147,16 @@
               Date(msg.created_at).toLocaleString() %>
             </p>
             <p class="message"><%= msg.message %></p>
+            <% if (typeof userIsAdmin !== 'undefined' && userIsAdmin) { %>
+            <form
+              class="delete-form"
+              action="/messages/<%= msg.id %>/delete"
+              method="POST"
+              onsubmit="return confirm('Delete this message?');"
+            >
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+            <% } %>
           </li>
           <% }) %>
         </ul>
