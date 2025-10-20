@@ -5,58 +5,135 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Membership</title>
     <style>
+      :root {
+        --sky1: #bfefff;
+        --sky2: #7fd8ff;
+        --ocean1: #5fd3e3;
+        --ocean2: #28b8cf;
+        --sand: #f6e6b4;
+        --leaf: #1f9d73;
+        --coral: #ff7a59;
+        --text: #063847;
+        --muted: #0f5465;
+        --card: rgba(255, 255, 255, 0.88);
+        --border: rgba(255, 255, 255, 0.6);
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
       body {
-        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-        padding: 1.5rem;
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
+          Arial, sans-serif;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+            180px 180px at 80% -40px,
+            rgba(255, 221, 118, 0.9) 0 60%,
+            transparent 61%
+          ),
+          linear-gradient(
+            180deg,
+            var(--sky1) 0%,
+            var(--sky2) 38%,
+            var(--ocean1) 38%,
+            var(--ocean2) 60%,
+            var(--sand) 60%
+          );
+        background-attachment: fixed;
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0 0 40% 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          -10deg,
+          rgba(255, 255, 255, 0.18) 0px,
+          rgba(255, 255, 255, 0.18) 2px,
+          transparent 2px,
+          transparent 14px
+        );
+        mix-blend-mode: soft-light;
       }
       .card {
-        max-width: 720px;
-        margin: 0 auto;
-        border: 1px solid #e5e7eb;
-        padding: 1rem;
-        border-radius: 6px;
+        max-width: 480px;
+        width: 100%;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 2rem;
+        backdrop-filter: saturate(1.1) blur(6px);
+        -webkit-backdrop-filter: saturate(1.1) blur(6px);
+        text-align: center;
+      }
+      h1 {
+        font-size: 1.8rem;
+        margin-bottom: 1rem;
+      }
+      p {
+        color: var(--muted);
+        margin-bottom: 1.25rem;
+        line-height: 1.6;
       }
       form {
         display: flex;
-        gap: 0.5rem;
-        align-items: center;
-        margin-top: 0.5rem;
+        flex-direction: column;
+        gap: 1rem;
       }
       label {
-        min-width: 140px;
+        font-weight: 600;
+        text-align: left;
+        color: var(--muted);
       }
       input[type="password"] {
-        flex: 1;
-        padding: 0.5rem;
-        border: 1px solid #cbd5e1;
-        border-radius: 4px;
+        padding: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        font-size: 1rem;
+        font-family: inherit;
+        background: rgba(255, 255, 255, 0.9);
       }
       button {
-        padding: 0.5rem 1rem;
-        border-radius: 4px;
+        background-color: var(--coral);
+        color: white;
         border: none;
-        background: #111827;
-        color: #fff;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+      }
+      button:hover {
+        transform: translateY(-1px);
+        filter: brightness(0.95);
+        box-shadow: 0 6px 18px rgba(255, 122, 89, 0.35);
       }
       .notice {
-        color: #065f46;
+        color: var(--leaf);
         font-weight: 600;
+        margin-top: 1rem;
       }
       .error {
         color: #b91c1c;
-      }
-      ul.errors {
-        margin-top: 0.5rem;
+        font-weight: 600;
+        margin-top: 1rem;
       }
     </style>
   </head>
   <body>
+    <h1 style="text-align: center; margin-bottom: 24px">Membership 🌴</h1>
     <div class="card">
-      <h1>Membership</h1>
-
       <% if (user && !user.is_member) { %>
       <p>Enter the secret access password to become a member.</p>
-
       <form action="/membership" method="POST">
         <label for="secret">Secret password</label>
         <input
@@ -68,10 +145,8 @@
         />
         <button type="submit">Submit</button>
       </form>
-
       <% } else if (user && user.is_member) { %>
       <p class="notice">You are a member.</p>
-
       <% } else if (!user) { %>
       <p class="notice">Please log in to become a member.</p>
       <% } %> <% if (wrongPassword) { %>

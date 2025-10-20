@@ -6,42 +6,86 @@
     <title>Log in</title>
     <style>
       :root {
-        --bg: #f8fafc;
-        --text: #0f172a;
-        --muted: #475569;
-        --card: #ffffff;
-        --border: #e5e7eb;
-        --accent: #111827;
+        --sky1: #bfefff;
+        --sky2: #7fd8ff;
+        --ocean1: #5fd3e3;
+        --ocean2: #28b8cf;
+        --sand: #f6e6b4;
+        --leaf: #1f9d73;
+        --coral: #ff7a59;
+        --text: #063847;
+        --muted: #0f5465;
+        --card: rgba(255, 255, 255, 0.88);
+        --border: rgba(255, 255, 255, 0.6);
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.15);
       }
       * {
         box-sizing: border-box;
       }
+      html,
       body {
+        height: 100%;
         margin: 0;
+      }
+      body {
         font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica,
           Arial, sans-serif;
-        background: var(--bg);
         color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: radial-gradient(
+            180px 180px at 80% -40px,
+            rgba(255, 221, 118, 0.9) 0 60%,
+            transparent 61%
+          ),
+          linear-gradient(
+            180deg,
+            var(--sky1) 0%,
+            var(--sky2) 38%,
+            var(--ocean1) 38%,
+            var(--ocean2) 60%,
+            var(--sand) 60%
+          );
+        background-attachment: fixed;
+      }
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0 0 40% 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          -10deg,
+          rgba(255, 255, 255, 0.18) 0px,
+          rgba(255, 255, 255, 0.18) 2px,
+          transparent 2px,
+          transparent 14px
+        );
+        mix-blend-mode: soft-light;
       }
       .container {
         max-width: 420px;
-        margin: 64px auto;
+        width: 100%;
         padding: 0 16px;
       }
       .card {
         background: var(--card);
         border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 24px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 32px;
+        backdrop-filter: saturate(1.1) blur(6px);
+        -webkit-backdrop-filter: saturate(1.1) blur(6px);
       }
       h1 {
         margin: 0 0 12px 0;
-        font-size: 1.75rem;
+        font-size: 1.8rem;
+        text-align: center;
       }
       p.helper {
         color: var(--muted);
         margin: 0 0 20px 0;
+        text-align: center;
       }
       form {
         display: grid;
@@ -59,7 +103,7 @@
         border: 1px solid var(--border);
         border-radius: 8px;
         font-size: 1rem;
-        background: #fff;
+        background: rgba(255, 255, 255, 0.9);
       }
       input::placeholder {
         color: #94a3b8;
@@ -70,23 +114,35 @@
         justify-content: space-between;
         gap: 12px;
         margin-top: 8px;
+        flex-wrap: wrap;
       }
       .btn {
         display: inline-block;
         padding: 10px 14px;
-        border-radius: 8px;
+        border-radius: 10px;
         text-decoration: none;
         border: 1px solid var(--border);
         color: var(--text);
-        background: #fff;
+        background: rgba(255, 255, 255, 0.85);
+        transition: transform 120ms ease, box-shadow 120ms ease,
+          background-color 120ms ease, opacity 120ms ease;
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.05);
+      }
+      .btn:hover {
+        transform: translateY(-1px);
+        opacity: 0.95;
       }
       .btn-primary {
-        background: var(--accent);
+        background: var(--coral);
         color: #fff;
         border: none;
+        box-shadow: 0 6px 18px rgba(255, 122, 89, 0.35);
+      }
+      .btn-primary:hover {
+        filter: brightness(0.95);
       }
       .link {
-        color: var(--accent);
+        color: var(--muted);
         text-decoration: none;
       }
       .link:hover {
@@ -103,6 +159,7 @@
     </style>
   </head>
   <body>
+    <h1 style="text-align: center; margin-bottom: 24px">Welcome Back 🌴</h1>
     <div class="container">
       <div class="card" role="region" aria-labelledby="login-heading">
         <h1 id="login-heading">Please log in</h1>
